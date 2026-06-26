@@ -1,0 +1,249 @@
+/* ============================================================
+   SAGE-TOMATO :: CYBER TERMINAL THEME
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap');
+
+:root{
+  --bg-void:#05080a;
+  --bg-panel:#0a0f12;
+  --bg-panel-2:#0d1417;
+  --grid-line:#0f2a1f;
+  --neon-green:#39ff88;
+  --neon-cyan:#34e0ff;
+  --neon-mag:#ff3df0;
+  --neon-amber:#ffb627;
+  --neon-red:#ff3b5c;
+  --text-main:#cdfdd9;
+  --text-dim:#5f8f78;
+  --border-glow: 0 0 6px rgba(57,255,136,.35), 0 0 1px rgba(57,255,136,.6) inset;
+}
+
+/* Kill Streamlit chrome */
+#MainMenu, header, footer {visibility:hidden;}
+.block-container{padding-top:1.2rem !important; max-width:1280px;}
+
+html, body, [class*="css"]{
+  font-family:'Share Tech Mono', monospace !important;
+  color:var(--text-main);
+}
+
+.stApp{
+  background:
+    linear-gradient(rgba(5,8,10,.94), rgba(5,8,10,.94)),
+    repeating-linear-gradient(0deg, var(--grid-line) 0px, transparent 1px, transparent 28px, var(--grid-line) 29px),
+    repeating-linear-gradient(90deg, var(--grid-line) 0px, transparent 1px, transparent 28px, var(--grid-line) 29px),
+    var(--bg-void);
+  background-attachment: fixed;
+}
+
+/* Scanline flicker overlay */
+.stApp::before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(57,255,136,.025) 3px);
+  mix-blend-mode:overlay;
+}
+
+/* ---------------- HEADER ---------------- */
+.app-header{
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:14px;
+  background:linear-gradient(135deg, var(--bg-panel), var(--bg-panel-2));
+  border:1px solid #163a2a;
+  border-left:3px solid var(--neon-green);
+  box-shadow:var(--border-glow);
+  padding:20px 26px; margin-bottom:18px; border-radius:2px;
+  position:relative; overflow:hidden;
+}
+.app-header::after{
+  content:"// SYS.ONLINE"; position:absolute; top:6px; right:14px;
+  font-size:.65rem; color:var(--text-dim); letter-spacing:.1em;
+}
+.logo-wordmark{font-family:'Orbitron',sans-serif; font-size:2rem; font-weight:900; letter-spacing:.04em;}
+.logo-sage{color:var(--neon-green); text-shadow:0 0 12px rgba(57,255,136,.65);}
+.logo-tomato{color:var(--neon-mag); text-shadow:0 0 12px rgba(255,61,240,.55);}
+.app-subtitle{color:var(--text-dim); font-size:.82rem; margin-top:4px; letter-spacing:.03em;}
+.header-stats{display:flex; gap:14px;}
+.stat-chip{
+  background:#091210; border:1px solid #1d4a37; border-radius:2px;
+  padding:8px 16px; text-align:center; min-width:90px;
+}
+.stat-val{display:block; font-family:'Orbitron',sans-serif; font-size:1.2rem; font-weight:700; color:var(--neon-cyan); text-shadow:0 0 8px rgba(52,224,255,.6);}
+.stat-lbl{display:block; font-size:.62rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em; margin-top:2px;}
+
+/* ---------------- PIPELINE BAR ---------------- */
+.pipeline-bar{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px;
+  background:var(--bg-panel); border:1px dashed #1d4a37; border-radius:2px;
+  padding:10px 16px; margin-bottom:18px; font-size:.82rem;
+}
+.pipe-model{font-weight:700; letter-spacing:.02em;}
+.pipe-sep{color:var(--text-dim);}
+.pipe-arrow{color:var(--neon-amber); font-weight:700;}
+.pipe-gate{color:var(--neon-mag); text-shadow:0 0 8px rgba(255,61,240,.6);}
+
+/* ---------------- SECTION CARD ---------------- */
+.section-card{
+  background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+  border:1px solid #163a2a;
+  border-radius:2px;
+  padding:20px 24px; margin-bottom:18px;
+  position:relative;
+  box-shadow:0 0 0 1px rgba(57,255,136,.04);
+}
+.section-card::before{
+  content:"["; position:absolute; left:6px; top:6px; color:var(--text-dim); font-size:.7rem;
+}
+.section-card::after{
+  content:"]"; position:absolute; right:6px; top:6px; color:var(--text-dim); font-size:.7rem;
+}
+.section-title{
+  font-family:'Orbitron',sans-serif; font-size:1rem; font-weight:700;
+  color:var(--neon-green); text-transform:uppercase; letter-spacing:.07em;
+  margin:0 0 6px 0; text-shadow:0 0 6px rgba(57,255,136,.4);
+}
+.section-title::before{content:"▸ "; color:var(--neon-cyan);}
+.section-desc{color:var(--text-dim); font-size:.84rem; line-height:1.5; margin:0;}
+
+/* ---------------- UPLOADER ---------------- */
+[data-testid="stFileUploader"]{
+  border:1px dashed #1d4a37; border-radius:2px; padding:6px;
+  background:var(--bg-panel-2);
+}
+[data-testid="stFileUploaderDropzone"]{ background:transparent !important; }
+
+/* ---------------- PREVIEW ---------------- */
+.preview-container{
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  background:var(--bg-panel); border:1px solid #163a2a; border-radius:2px;
+  padding:16px; margin-bottom:8px;
+}
+.preview-img{ border:1px solid var(--neon-green); box-shadow:var(--border-glow); border-radius:2px; }
+.img-meta{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.meta-tag{
+  background:#091210; border:1px solid #1d4a37; color:var(--neon-cyan);
+  font-size:.7rem; padding:3px 9px; border-radius:2px; letter-spacing:.03em;
+}
+
+/* ---------------- BUTTON ---------------- */
+.stButton > button, .stDownloadButton > button{
+  background:#091210 !important; color:var(--neon-green) !important;
+  border:1px solid var(--neon-green) !important; border-radius:2px !important;
+  font-family:'Share Tech Mono', monospace !important; letter-spacing:.08em !important;
+  text-transform:uppercase; font-weight:700 !important; font-size:.82rem !important;
+  box-shadow:var(--border-glow) !important; transition:all .15s ease-in-out;
+}
+.stButton > button:hover, .stDownloadButton > button:hover{
+  background:var(--neon-green) !important; color:#02160c !important;
+  box-shadow:0 0 18px rgba(57,255,136,.85) !important;
+}
+
+/* ---------------- RESULT HERO / DIAGNOSIS ---------------- */
+.result-hero{ border-left:3px solid var(--neon-amber); }
+.diagnosis-row{ display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.diagnosis-body{ flex:1; min-width:260px; }
+.diagnosis-meta-row{ display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+.diagnosis-mode-tag{
+  font-size:.65rem; text-transform:uppercase; letter-spacing:.08em; color:var(--neon-cyan);
+  border:1px solid var(--neon-cyan); padding:2px 8px; border-radius:2px;
+}
+.severity-badge{ font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; padding:3px 10px; border-radius:2px; font-weight:700; }
+.diagnosis-name{ font-family:'Orbitron',sans-serif; font-size:1.6rem; margin:6px 0; text-shadow:0 0 10px currentColor; }
+.disease-description{ color:var(--text-main); font-size:.88rem; line-height:1.55; opacity:.9; }
+.confidence-inline{ display:flex; align-items:center; gap:10px; margin-top:12px; }
+.ci-label{ font-size:.72rem; color:var(--text-dim); white-space:nowrap; }
+.ci-track{ flex:1; height:8px; background:#091210; border:1px solid #1d4a37; border-radius:2px; overflow:hidden; }
+.ci-fill{ height:100%; box-shadow:0 0 8px currentColor; }
+.ci-val{ font-weight:700; font-size:.85rem; min-width:48px; text-align:right; }
+.confidence-ring-wrapper{ flex-shrink:0; }
+.conf-svg{ width:120px; height:120px; filter:drop-shadow(0 0 6px rgba(57,255,136,.3)); }
+
+/* ---------------- ACTION CARDS ---------------- */
+.action-card{ border-left:3px solid var(--neon-cyan); }
+.action-label{
+  font-size:.72rem; text-transform:uppercase; letter-spacing:.07em;
+  color:var(--neon-cyan); font-weight:700; margin-bottom:6px;
+}
+.action-text{ color:var(--text-main); font-size:.86rem; line-height:1.55; opacity:.9; margin:0; }
+
+/* ---------------- SCS CARD ---------------- */
+.scs-card{ border-left:3px solid var(--neon-mag); }
+.scs-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+.scs-badge{ font-size:.72rem; font-weight:700; padding:4px 12px; border-radius:2px; white-space:nowrap; }
+.scs-track{ height:10px; background:#091210; border:1px solid #1d4a37; border-radius:2px; overflow:hidden; margin:14px 0 6px 0; }
+.scs-fill{ height:100%; box-shadow:0 0 10px currentColor; }
+.scs-footer{ display:flex; justify-content:space-between; font-size:.72rem; color:var(--text-dim); }
+.scs-score-val{ font-weight:700; font-size:.95rem; }
+.scs-desc-text{ font-size:.82rem; color:var(--text-dim); margin-top:10px; }
+
+/* ---------------- GRAD-CAM CARDS ---------------- */
+.cam-card{
+  background:var(--bg-panel); border:1px solid #163a2a; border-radius:2px;
+  overflow:hidden; margin-bottom:10px;
+}
+.cam-img{ width:100%; display:block; }
+.cam-meta{ padding:10px 12px; }
+.cam-model-name{ font-weight:700; font-size:.82rem; }
+.cam-pred-name{ font-size:.78rem; color:var(--text-main); opacity:.85; margin-top:2px; }
+.cam-conf-val{ font-size:.7rem; color:var(--text-dim); margin-top:2px; }
+
+.consensus-row{ display:flex; justify-content:center; margin-top:14px; }
+.consensus-card{ max-width:420px; }
+.consensus-img{ width:100%; border:1px solid var(--neon-mag); box-shadow:0 0 14px rgba(255,61,240,.4); border-radius:2px; }
+.consensus-caption{ text-align:center; font-size:.78rem; color:var(--text-dim); margin-top:8px; letter-spacing:.03em; }
+
+/* ---------------- GATE WEIGHTS ---------------- */
+.gate-bars{ margin-top:14px; display:flex; flex-direction:column; gap:10px; }
+.gate-row{ display:flex; align-items:center; gap:10px; }
+.gate-model-name{ width:120px; font-size:.8rem; font-weight:700; flex-shrink:0; }
+.gate-track{ flex:1; height:8px; background:#091210; border:1px solid #1d4a37; border-radius:2px; overflow:hidden; }
+.gate-fill{ height:100%; box-shadow:0 0 8px currentColor; }
+.gate-pct{ width:48px; text-align:right; font-size:.8rem; color:var(--text-dim); }
+
+/* ---------------- PROBABILITY BARS ---------------- */
+.prob-bars{ margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+.prob-row{ display:flex; align-items:center; gap:10px; padding:4px 8px; border-radius:2px; }
+.prob-class-name{ width:170px; font-size:.8rem; flex-shrink:0; }
+.prob-track{ flex:1; height:7px; background:#091210; border:1px solid #1d4a37; border-radius:2px; overflow:hidden; }
+.prob-fill{ height:100%; box-shadow:0 0 6px currentColor; }
+.prob-pct{ width:50px; text-align:right; font-size:.78rem; font-weight:700; }
+
+/* ---------------- TABLE ---------------- */
+table{ font-family:'Share Tech Mono', monospace; }
+table th, table td{ border-bottom:1px solid #163a2a !important; }
+table tr:hover td{ background:rgba(57,255,136,.04); }
+
+/* ---------------- HOW IT WORKS ---------------- */
+.how-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:16px; }
+.how-step{
+  background:var(--bg-panel); border:1px solid #163a2a; border-left:3px solid var(--neon-green);
+  border-radius:2px; padding:14px;
+}
+.step-num{ font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:1.1rem; font-weight:700; opacity:.7; }
+.step-title{ font-size:.88rem; font-weight:700; margin:6px 0 4px 0; color:var(--neon-green); text-transform:uppercase; letter-spacing:.04em; }
+.step-desc{ font-size:.78rem; color:var(--text-dim); line-height:1.45; margin:0; }
+
+/* ---------------- DISEASE CHIPS ---------------- */
+.disease-chips{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:14px; }
+.disease-chip{ background:var(--bg-panel); border:1px solid #163a2a; border-radius:2px; padding:10px 14px; }
+.chip-name{ font-weight:700; font-size:.84rem; }
+.chip-severity{ font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; margin-top:3px; }
+
+/* ---------------- STATUS BANNER ---------------- */
+.status-banner{
+  border-radius:2px; padding:9px 18px; margin-bottom:12px; font-size:.8rem;
+  letter-spacing:.02em; font-family:'Share Tech Mono', monospace;
+}
+.status-live{ background:#06170f; border:1px solid var(--neon-green); color:var(--neon-green); box-shadow:var(--border-glow); }
+.status-demo{ background:#1a1206; border:1px solid var(--neon-amber); color:var(--neon-amber); }
+
+/* ---------------- FOOTER ---------------- */
+.app-footer{
+  margin-top:30px; padding:18px 0; border-top:1px solid #163a2a; text-align:center;
+}
+.footer-brand{ font-family:'Orbitron',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:6px; }
+.footer-logo-sage{ color:var(--neon-green); }
+.footer-logo-tomato{ color:var(--neon-mag); }
+.footer-meta{ font-size:.74rem; color:var(--text-dim); letter-spacing:.03em; }
+.footer-note{ font-size:.7rem; color:#3a5c4d; margin-top:6px; }
